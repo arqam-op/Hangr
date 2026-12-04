@@ -6,7 +6,7 @@ export const Logo = () => (
 );
 
 export const Avatar = ({ user, size = 36 }) => (
-  <span className="avatar" style={{ width: size, height: size, background: user?.avatar_color || '#c2410c', fontSize: size * 0.42 }}>
+  <span className="avatar" style={{ width: size, height: size, background: user?.avatar_color || '#ff2e93', fontSize: size * 0.42 }}>
     {(user?.name || '?').split(' ').map(s => s[0]).slice(0, 2).join('')}
   </span>
 );

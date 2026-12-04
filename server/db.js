@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS users (
   city TEXT,
   lat REAL,
   lon REAL,
-  avatar_color TEXT DEFAULT '#c2410c',
+  avatar_color TEXT DEFAULT '#ff2e93',
   default_items_mode TEXT NOT NULL DEFAULT 'selected',   -- all | selected | none
   default_outfits_mode TEXT NOT NULL DEFAULT 'selected', -- all | selected | none
   created_at TEXT NOT NULL DEFAULT (datetime('now'))

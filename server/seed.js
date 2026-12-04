@@ -31,9 +31,9 @@ function outfit(uid, name, occasion, ids, shared = 0) {
 }
 
 db.exec('BEGIN');
-const maya = user('Maya Perera', 'maya', 'maya@hangr.demo', 'London, England, United Kingdom', 51.5085, -0.1257, '#c2410c');
-const zayn = user('Zayn Ahmed', 'zayn', 'zayn@hangr.demo', 'Colombo, Western Province, Sri Lanka', 6.9319, 79.8478, '#0f766e', ['selected', 'all']);
-const lena = user('Lena Fischer', 'lena', 'lena@hangr.demo', 'Berlin, Germany', 52.5244, 13.4105, '#7c3aed', ['all', 'all']);
+const maya = user('Maya Perera', 'maya', 'maya@hangr.demo', 'London, England, United Kingdom', 51.5085, -0.1257, '#ff2e93');
+const zayn = user('Zayn Ahmed', 'zayn', 'zayn@hangr.demo', 'Colombo, Western Province, Sri Lanka', 6.9319, 79.8478, '#a855f7', ['selected', 'all']);
+const lena = user('Lena Fischer', 'lena', 'lena@hangr.demo', 'Berlin, Germany', 52.5244, 13.4105, '#c026d3', ['all', 'all']);
 
 const M = [
   ['White oxford shirt', 'top', 'white', 'all', 'Uniqlo', 35], ['Breton stripe tee', 'top', 'navy', 'spring', 'Saint James', 70], ['Cream cable knit', 'top', 'cream', 'winter', 'COS', 89],

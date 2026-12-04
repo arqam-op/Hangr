@@ -5,7 +5,7 @@ import { setSession, clearSession, publicUser, requireAuth } from '../auth.js';
 import { bad } from '../util.js';
 
 const r = Router();
-const AVATARS = ['#c2410c', '#0f766e', '#7c3aed', '#be185d', '#1d4ed8', '#4d7c0f', '#b45309'];
+const AVATARS = ['#ff2e93', '#c026d3', '#a855f7', '#f472b6', '#e11d48', '#db2777', '#7c3aed', '#43103a'];
 
 r.post('/auth/signup', (req, res) => {
   let { name, email, password, handle } = req.body || {};

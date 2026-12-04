@@ -6,7 +6,7 @@ import PlaceSearch from '../components/PlaceSearch.jsx';
 import { MODE_LABEL } from '../constants.js';
 import { useToast } from '../toast.jsx';
 
-const AVATARS = ['#c2410c', '#0f766e', '#7c3aed', '#be185d', '#1d4ed8', '#4d7c0f', '#b45309', '#1c1c1e'];
+const AVATARS = ['#ff2e93', '#c026d3', '#a855f7', '#f472b6', '#e11d48', '#db2777', '#7c3aed', '#43103a'];
 
 export default function Settings() {
   const { user, setUser, logout } = useAuth();

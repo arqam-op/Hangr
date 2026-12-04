@@ -1,5 +1,5 @@
 // Hangr service worker: makes the app installable and keeps the shell and photos available offline.
-const VERSION = 'hangr-v1';
+const VERSION = 'hangr-v3';
 const SHELL = ['/', '/manifest.webmanifest', '/icon-192.png', '/icon-512.png', '/hanger.svg'];
 
 self.addEventListener('install', e => {

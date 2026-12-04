@@ -18,10 +18,10 @@ export default function Login() {
     <div className="auth-page">
       <div className="auth-hero">
         <Logo />
-        <h1>Your closet,<br /><em>out in the open.</em></h1>
+        <h1>Your dream closet,<br /><em>shared with your besties.</em></h1>
         <p>Catalog what you own, build looks on a canvas, plan outfits around the weather, and mix pieces with what your friends have.</p>
         <div className="hero-collage" aria-hidden="true">
-          {['#c2410c', '#1f2f56', '#d6c3a1', '#2f8f4e', '#ee9cb8', '#1c1c1e'].map((c, i) => <span key={i} style={{ background: c, transform: `rotate(${(i % 3 - 1) * 6}deg)` }} />)}
+          {['#ff2e93', '#ffe14d', '#ffb3d6', '#fff', '#ffc928', '#f472b6'].map((c, i) => <span key={i} style={{ background: c, transform: `rotate(${(i % 3 - 1) * 6}deg)` }} />)}
         </div>
       </div>
       <form className="auth-card" onSubmit={submit}>
