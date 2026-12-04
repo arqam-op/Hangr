@@ -1,11 +1,12 @@
 import { useState } from 'react';
 import { useAuth } from '../auth.jsx';
 import { Logo } from '../components/ui.jsx';
+import { DEMO } from '../api.js';
 
 export default function Login() {
   const { login, signup } = useAuth();
   const [mode, setMode] = useState('login');
-  const [f, setF] = useState({ name: '', email: '', password: '', handle: '' });
+  const [f, setF] = useState({ name: '', email: DEMO ? 'maya@hangr.demo' : '', password: DEMO ? 'closet123' : '', handle: '' });
   const [err, setErr] = useState('');
   const [busy, setBusy] = useState(false);
   const set = k => e => setF({ ...f, [k]: e.target.value });
@@ -33,6 +34,7 @@ export default function Login() {
         <label>{mode === 'login' ? 'Email or handle' : 'Email'}<input type={mode === 'login' ? 'text' : 'email'} value={f.email} onChange={set('email')} autoComplete="email" required /></label>
         <label>Password<input type="password" value={f.password} onChange={set('password')} autoComplete={mode === 'login' ? 'current-password' : 'new-password'} required minLength={mode === 'signup' ? 8 : undefined} /></label>
         {err && <div className="form-error">{err}</div>}
+        {DEMO && mode === 'login' && <p className="hint">Demo: sign in as <b>maya</b>, <b>zayn</b> or <b>lena</b> (password closet123), or create your own account.</p>}
         <button className="btn primary block" disabled={busy}>{busy ? 'One moment…' : mode === 'login' ? 'Sign in' : 'Create account'}</button>
         <p className="muted center">
           {mode === 'login' ? <>New here? <button type="button" className="link" onClick={() => setMode('signup')}>Create an account</button></>

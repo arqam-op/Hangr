@@ -1,5 +1,6 @@
 import { useState } from 'react';
-import { api } from '../api.js';
+import { api, DEMO } from '../api.js';
+import { resetDemo } from '../demo/mock.js';
 import { useAuth } from '../auth.jsx';
 import { Avatar } from '../components/ui.jsx';
 import PlaceSearch from '../components/PlaceSearch.jsx';
@@ -33,6 +34,8 @@ export default function Settings() {
         <label>Pieces<select value={user.default_items_mode} onChange={e => save({ default_items_mode: e.target.value })}>{Object.entries(MODE_LABEL.items).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
         <label>Looks<select value={user.default_outfits_mode} onChange={e => save({ default_outfits_mode: e.target.value })}>{Object.entries(MODE_LABEL.outfits).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select></label>
       </section>
+      {DEMO && <section className="card form-card"><h2>Demo</h2><p className="muted small">This is a live demo running in your browser with sample closets. Your changes stay on this device.</p>
+        <button className="btn" onClick={() => { resetDemo(); location.reload(); }}>Reset demo data</button></section>}
       <button className="btn ghost danger" onClick={logout}>Sign out</button>
     </div>
   );

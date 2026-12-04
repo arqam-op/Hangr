@@ -1,8 +1,9 @@
 import { useEffect } from 'react';
+import logoUrl from "../hanger.svg";
 import { COLORS, SEASON_LABEL } from '../constants.js';
 
 export const Logo = () => (
-  <div className="logo"><img src="/hanger.svg" alt="" width="30" height="30" /><span>Hangr</span></div>
+  <div className="logo"><img src={logoUrl} alt="" width="30" height="30" /><span>Hangr</span></div>
 );
 
 export const Avatar = ({ user, size = 36 }) => (

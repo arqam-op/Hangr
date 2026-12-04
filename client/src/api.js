@@ -1,4 +1,8 @@
+import { mockRequest } from './demo/mock.js';
+export const DEMO = !!import.meta.env.VITE_DEMO;
+
 async function request(method, url, body) {
+  if (DEMO) return mockRequest(method, url, body);
   const opts = { method, credentials: 'same-origin', headers: {} };
   if (body instanceof FormData) opts.body = body;
   else if (body !== undefined) { opts.body = JSON.stringify(body); opts.headers['content-type'] = 'application/json'; }

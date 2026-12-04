@@ -1,4 +1,5 @@
-import { Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { Navigate, NavLink, Route, Routes, useLocation, useNavigate } from 'react-router-dom';
 import { useAuth } from './auth.jsx';
 import { Avatar, Logo } from './components/ui.jsx';
 import Login from './pages/Login.jsx';
@@ -11,6 +12,8 @@ import Friends from './pages/Friends.jsx';
 import FriendCloset from './pages/FriendCloset.jsx';
 import Settings from './pages/Settings.jsx';
 import InstallPrompt from './components/InstallPrompt.jsx';
+import { DEMO } from './api.js';
+const Install = DEMO ? () => null : InstallPrompt;
 
 const NAV = [
   ['/', 'Closet', 'M6 4h12M12 4v3m0 0-8 6a2 2 0 0 0 1 3.6h14A2 2 0 0 0 20 13l-8-6Z'],
@@ -24,8 +27,11 @@ const NAV = [
 export default function App() {
   const { user } = useAuth();
   const loc = useLocation();
+  const nav = useNavigate();
+  const prev = useRef(user?.id);
+  useEffect(() => { if (prev.current === null && user) nav('/', { replace: true }); prev.current = user ? user.id : user; }, [user]);
   if (user === undefined) return <div className="splash"><Logo /></div>;
-  if (!user) return <><InstallPrompt top /><Login /></>;
+  if (!user) return <><Install top /><Login /></>;
   return (
     <div className="shell">
       <aside className="sidebar">
@@ -39,7 +45,7 @@ export default function App() {
         </nav>
         <NavLink to="/settings" className="navlink me"><Avatar user={user} size={28} /><span>{user.name.split(' ')[0]}</span></NavLink>
       </aside>
-      <InstallPrompt />
+      <Install />
       <main className="main" key={loc.pathname.split('/')[1]}>
         <Routes>
           <Route path="/" element={<Closet />} />
