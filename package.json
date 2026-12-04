@@ -1,0 +1,28 @@
+{
+  "name": "hangr",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Hangr - a shared virtual closet: catalog your clothes, build outfits, plan with the weather, and mix and match with friends.",
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "install:all": "npm install && npm install --prefix client",
+    "dev": "concurrently -n api,web -c magenta,cyan \"npm:dev:api\" \"npm:dev:web\"",
+    "dev:api": "node --watch --env-file-if-exists=.env server/index.js",
+    "dev:web": "npm run dev --prefix client",
+    "build": "npm run build --prefix client",
+    "start": "node --env-file-if-exists=.env server/index.js",
+    "seed": "node --env-file-if-exists=.env server/seed.js"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "bcryptjs": "^2.4.3",
+    "cookie-parser": "^1.4.7",
+    "express": "^4.21.2",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
