@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api.js';
 import { ItemCard, Modal, Swatch, Empty } from '../components/ui.jsx';
 import ItemForm from '../components/ItemForm.jsx';
@@ -13,7 +13,9 @@ export default function Closet() {
   const [editing, setEditing] = useState(null); // item | 'new'
   const [open, setOpen] = useState(null);
   const [shareMode, setShareMode] = useState(false);
+  const [params, setParams] = useSearchParams();
   const toast = useToast();
+  useEffect(() => { if (params.get('add')) { setEditing('new'); setParams({}, { replace: true }); } }, []);
   const load = () => api.get('/items').then(d => setItems(d.items));
   useEffect(() => { load(); }, []);
 

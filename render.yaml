@@ -1,0 +1,22 @@
+# One-click deploy on Render: https://render.com/deploy?repo=https://github.com/arqam-op/hangr
+services:
+  - type: web
+    name: hangr
+    runtime: node
+    plan: starter            # smallest paid instance; persistent disks need a paid plan
+    buildCommand: npm run install:all && npm run build
+    startCommand: npm start
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22.13.1"
+      - key: NODE_ENV
+        value: production
+      - key: DATA_DIR
+        value: /var/data
+      - key: JWT_SECRET
+        generateValue: true
+    disk:
+      name: hangr-data         # SQLite database + clothing photos
+      mountPath: /var/data
+      sizeGB: 1

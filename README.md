@@ -2,6 +2,19 @@
 
 **Your closet, out in the open.** Hangr is a shared virtual closet: catalog what you own, build outfits on a canvas, plan them around the weather, see what you actually wear, and mix pieces with what your friends have.
 
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/arqam-op/hangr)
+
+## Put it online and on your phone
+
+1. Click **Deploy to Render** above, sign in with GitHub, and click **Apply**. Render reads `render.yaml`: it builds the app, attaches a 1 GB disk for the database and photos, and generates the session secret. The smallest plan with a disk is about $7.25/month ($7 instance + $0.25 disk).
+2. When it says **Live**, open the `https://hangr-….onrender.com` link on your phone.
+3. Install it:
+   - **iPhone (Safari):** tap Share, then **Add to Home Screen**.
+   - **Android (Chrome):** tap **Install** on the banner, or ⋮ menu → **Install app**.
+4. Send the same link to friends. They sign up, then find each other on the Friends tab.
+
+Hangr is a Progressive Web App: it gets a home-screen icon, opens full screen without browser bars, uses the phone camera for photos, and keeps working on a shaky connection. No app store is needed.
+
 ## Features
 
 | Area | What it does |
@@ -47,6 +60,10 @@ Copy `.env.example` to `.env`. All settings are optional:
 - **API:** Express on Node, SQLite via `node:sqlite`, bcrypt passwords, multer uploads (`server/`).
 - **Sharing rules** live in `server/sharing.js`. A friend can see one of your pieces if your setting for them is "whole closet", or "pieces I pick" and the piece is marked shared, or it appears in a look you share with them.
 - **Stylist:** `server/stylist.js` (rules) and `server/ai.js` (Claude, with structured JSON output and a fallback to rules on any error).
+
+## Phone app (PWA) details
+
+`client/public/manifest.webmanifest` (name, icons, shortcuts), `client/public/sw.js` (offline app shell, cached photos; API calls always go to the network), and `client/src/components/InstallPrompt.jsx` (install banner on Android, Add to Home Screen hint on iOS). A native App Store / Play Store build would need Apple ($99/yr) and Google ($25) developer accounts; the PWA avoids that.
 
 ## Known limits of this MVP
 

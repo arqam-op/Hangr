@@ -1,0 +1,23 @@
+{
+  "name": "Hangr",
+  "short_name": "Hangr",
+  "description": "Your shared virtual closet: catalog clothes, build outfits, plan with the weather, and mix with friends.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f6f1ea",
+  "theme_color": "#f6f1ea",
+  "categories": ["lifestyle", "shopping"],
+  "icons": [
+    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Add a piece", "url": "/?add=1", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Outfit builder", "url": "/builder", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Planner", "url": "/planner", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}

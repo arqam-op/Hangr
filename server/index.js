@@ -16,11 +16,14 @@ import { aiEnabled } from './ai.js';
 const here = path.dirname(fileURLToPath(import.meta.url));
 const app = express();
 app.disable('x-powered-by');
+app.set('trust proxy', 1); // behind Render/most hosts' HTTPS proxy, so secure cookies work
 app.use(express.json({ limit: '1mb' }));
 app.use(cookieParser());
 
 // Photos are stored under random UUID names.
 app.use('/uploads', express.static(UPLOAD_DIR, { maxAge: '7d', fallthrough: false }));
+
+app.get('/healthz', (req, res) => res.json({ ok: true }));
 
 const api = express.Router();
 for (const r of [auth, items, outfits, planner, insights, friends, ai]) api.use(r);
@@ -30,8 +33,15 @@ app.use('/api', api);
 // Serve the built web app in production
 const dist = path.join(here, '..', 'client', 'dist');
 if (fs.existsSync(dist)) {
-  app.use(express.static(dist));
-  app.get('*', (req, res) => res.sendFile(path.join(dist, 'index.html')));
+  const noCache = new Set(['/sw.js', '/manifest.webmanifest', '/index.html', '/']);
+  app.use(express.static(dist, {
+    setHeaders: (res, file) => {
+      const rel = '/' + path.relative(dist, file).split(path.sep).join('/');
+      if (noCache.has(rel)) res.setHeader('Cache-Control', 'no-cache');
+      else if (rel.startsWith('/assets/')) res.setHeader('Cache-Control', 'public, max-age=31536000, immutable');
+    },
+  }));
+  app.get('*', (req, res) => { res.setHeader('Cache-Control', 'no-cache'); res.sendFile(path.join(dist, 'index.html')); });
 }
 
 app.use((err, req, res, next) => {

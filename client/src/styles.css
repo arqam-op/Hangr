@@ -229,3 +229,14 @@ label > input, label > select, label > textarea, label > div { margin-top: 5px; 
   .canvas { width: 100%; min-width: 0; }
   .toasts { bottom: 90px; width: calc(100% - 32px); align-items: center; }
 }
+
+/* Installable app */
+.install { position: fixed; z-index: 60; left: 50%; transform: translateX(-50%); bottom: 20px; width: min(440px, calc(100% - 24px)); display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 10px 12px; box-shadow: 0 10px 30px rgba(60,40,20,.18); font-size: .86rem; animation: fade .3s; }
+.install img { border-radius: 10px; } .install b { display: block; } .install .grow b { display: inline; } .install .grow > b:first-child { display: block; }
+@media (max-width: 760px) { .install { bottom: calc(76px + env(safe-area-inset-bottom)); } }
+.install.top { position: sticky; top: 0; bottom: auto !important; transform: none; margin: 8px auto 0; left: auto; }
+@media (display-mode: standalone) {
+  .main { padding-top: max(20px, env(safe-area-inset-top)); }
+  .modal-back { padding-top: max(16px, env(safe-area-inset-top)); }
+}
+html { -webkit-tap-highlight-color: transparent; } body { overscroll-behavior-y: none; }
