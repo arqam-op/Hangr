@@ -1,4 +1,4 @@
-# One-click deploy on Render: https://render.com/deploy?repo=https://github.com/arqam-op/hangr
+# One-click deploy on Render: https://render.com/deploy?repo=https://github.com/arqam-op/Hangr
 services:
   - type: web
     name: hangr

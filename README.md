@@ -2,7 +2,7 @@
 
 **Your closet, out in the open.** Hangr is a shared virtual closet: catalog what you own, build outfits on a canvas, plan them around the weather, see what you actually wear, and mix pieces with what your friends have.
 
-[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/arqam-op/hangr)
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/arqam-op/Hangr)
 
 ## Put it online and on your phone
 
